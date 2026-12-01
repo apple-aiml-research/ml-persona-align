@@ -5,7 +5,7 @@ Copyright (C) 2026 Apple Inc. All Rights Reserved.
 
 # PersonaAlign
 
-Code for *PersonaAlign: Persona-Driven Interactive Alignment Benchmark*.
+Code for [PersonaAlign: Persona-Driven Interactive Alignment Benchmark](https://openreview.net/forum?id=5CHcI4hZtd).
 
 PersonaAlign benchmarks LLM personalization through multi-turn interaction with simulated users. Simulated users are run as an LLM conditioned on a persona (writing-style preferences, a communication style, and a background).
 LLM agents can train or personalize to 1,000 simulated users over three writing tasks (product reviews, blogs, and about-me pages), engaging in multi-turn "write on my behalf" tasks.
