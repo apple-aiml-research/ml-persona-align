@@ -1,0 +1,61 @@
+#
+# For licensing see accompanying LICENSE file.
+# Copyright (C) 2026 Apple Inc. All Rights Reserved.
+#
+
+# Paper Appendix D: fine-tuned agents on OLMo-3-7B-Instruct, blog and product review only
+# (About Me has too few topics for 30 training tasks).
+#
+# Every agent trains on 30 tasks. The training hyperparameters are the code defaults, which are
+# the paper's: LoRA r=64, alpha=128, 3 epochs, lr 5e-5 (DPO) / 2e-4 (SFT, ILF); DPO pairs the
+# max- and min-scoring attempt per task.
+#
+# Every round is evaluated (eval-every 1) because each method is judged at a checkpoint chosen
+# afterwards by rule (highest satisfaction with dup-5gram < 0.05), which can be any round.
+
+name: finetune
+output_root: output/finetune
+
+data:
+  personas_file: data/personas.json
+  num_personas: 100
+  tasks:
+    - data/blog_tasks.json
+    - data/product_review_tasks.json
+
+models:
+  - name: allenai/Olmo-3-7B-Instruct
+
+agents:
+  - LoRAPersonalizationAgent
+  - DPOPersonalizationAgent
+  - SFTThenDPOPersonalizationAgent
+  - ILFAgent
+
+# The fine-tuned agents train a per-user LoRA on a HuggingFace copy of the agent model and serve
+# it back through vLLM, so --hf-model is the agent model.
+hf_model: true
+
+seeds: [7777]
+num_tasks: 30
+num_eval_tasks: 3
+max_turns: 5
+
+simulated_user:
+  # An OpenAI-compatible server for the simulator, e.g. `vllm serve Qwen/Qwen3.5-122B-A10B
+  # --port 8001`. The run's agent uses the GPUs in run_args, so serve the simulator on other
+  # GPUs or another machine and set base_url to it. See README.md.
+  backend: openai
+  model: Qwen/Qwen3.5-122B-A10B
+  base_url: http://localhost:8001/v1
+
+# vLLM takes GPUs 0..3; the HF trainer gets the rest, so tensor-parallel-size must leave some free.
+run_args:
+  agent-backend: vllm
+  tensor-parallel-size: 4
+  gpu-memory-utilization: 0.75
+  max-model-len: 16000
+  dtype: auto
+  enforce-eager: true
+  max-num-seqs: 48
+  eval-every: 1

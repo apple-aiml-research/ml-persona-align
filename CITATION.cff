@@ -1,0 +1,47 @@
+#
+# For licensing see accompanying LICENSE file.
+# Copyright (C) 2026 Apple Inc. All Rights Reserved.
+#
+
+cff-version: 1.2.0
+message: "Please consider citing our paper if you find this work useful in your research."
+title: "PersonaAlign: Persona-Driven Interactive Alignment Benchmark"
+authors:
+  - given-names: Natalie
+    family-names: Mackraz
+  - given-names: Andrew
+    family-names: Silva
+  - given-names: Maartje
+    family-names: Ter Hoeve
+  - given-names: Aini
+    family-names: Putkonen
+  - given-names: Rik
+    family-names: Koncel-Kedziorski
+  - given-names: Barry-John
+    family-names: Theobald
+  - given-names: Katherine
+    family-names: Metcalf
+url: "https://openreview.net/forum?id=5CHcI4hZtd"
+preferred-citation:
+  type: conference-paper
+  title: "PersonaAlign: Persona-Driven Interactive Alignment Benchmark"
+  authors:
+    - given-names: Natalie
+      family-names: Mackraz
+    - given-names: Andrew
+      family-names: Silva
+    - given-names: Maartje
+      family-names: Ter Hoeve
+    - given-names: Aini
+      family-names: Putkonen
+    - given-names: Rik
+      family-names: Koncel-Kedziorski
+    - given-names: Barry-John
+      family-names: Theobald
+    - given-names: Katherine
+      family-names: Metcalf
+  collection-title: "Workshop on Evaluation of Interactive Agents @ NeurIPS 2026"
+  conference:
+    name: "Workshop on Evaluation of Interactive Agents @ NeurIPS 2026"
+  year: 2026
+  url: "https://openreview.net/forum?id=5CHcI4hZtd"

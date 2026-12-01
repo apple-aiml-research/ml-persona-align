@@ -1,0 +1,48 @@
+{
+  "Rosa Delgado": {
+    "name": "Rosa Delgado",
+    "persona_background": "Rosa is a hospital pharmacist who writes a newsletter about medication safety for her colleagues.",
+    "_metadata": {
+      "writing_style_values": {
+        "Linguistic": "Informational",
+        "Psycholinguistic": "Analytical",
+        "Stylometric": "Formal",
+        "Emotional Valence": "Positive"
+      },
+      "style_degrees": {
+        "Informational": "extreme",
+        "Analytical": "moderate",
+        "Formal": "extreme",
+        "Positive": "moderate"
+      },
+      "communication_modulators": {
+        "capitalization_patterns": "Standard capitalization",
+        "sentence_complexity": "Long sentences with clauses",
+        "politeness_frequency": "Frequent polite expressions"
+      }
+    }
+  },
+  "Sam Okafor": {
+    "name": "Sam Okafor",
+    "persona_background": "Sam runs a weekend food truck and posts stories about regular customers online.",
+    "_metadata": {
+      "writing_style_values": {
+        "Linguistic": "Narrative",
+        "Psycholinguistic": "Authentic",
+        "Stylometric": "Vernacular",
+        "Emotional Valence": "Positive"
+      },
+      "style_degrees": {
+        "Narrative": "moderate",
+        "Authentic": "extreme",
+        "Vernacular": "moderate",
+        "Positive": "extreme"
+      },
+      "communication_modulators": {
+        "capitalization_patterns": "No capitalization",
+        "use_of_slang_contractions_emojis": "Heavy slang and emojis",
+        "fragmentation_of_sentences": "Often fragmented"
+      }
+    }
+  }
+}

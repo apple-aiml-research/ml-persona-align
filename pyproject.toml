@@ -1,0 +1,76 @@
+#
+# For licensing see accompanying LICENSE file.
+# Copyright (C) 2026 Apple Inc. All Rights Reserved.
+#
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persona-align"
+version = "0.2.0"
+description = "Interactive benchmark for personalized AI agents with persona-driven proxy humans"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Persona Align Contributors"}
+]
+keywords = ["benchmark", "personalization", "agents", "llm", "evaluation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "transformers==5.20.2",
+    "torch==2.14.0",
+    "accelerate==1.15.0",
+    "openai",
+    "datasets==5.2.0",
+    "textdistance",
+    "pydantic",
+    "numpy",
+    "peft==0.21.2",
+    "sentence-transformers==6.2.0",
+    "pyyaml",
+    "tqdm",
+    "aiohttp",
+    "vllm==0.33.0; sys_platform == 'linux'",
+]
+
+[project.optional-dependencies]
+# The judge client (pipeline/judge.py) does not import the package; this is all it needs, so it
+# runs on a laptop without the GPU stack.
+judge = [
+    "aiohttp",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["persona_align*", "pipeline*"]
+exclude = ["tests*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+markers = [
+    "gpu: marks tests as requiring a GPU (deselect with '-m \"not gpu\"')",
+]
+pythonpath = ["."]

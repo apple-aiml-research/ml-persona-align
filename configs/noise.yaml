@@ -1,0 +1,63 @@
+#
+# For licensing see accompanying LICENSE file.
+# Copyright (C) 2026 Apple Inc. All Rights Reserved.
+#
+
+# Paper Appendix C.1: the main experiment with a noisy simulated user. Each simulated user sees
+# only 2-4 of their four style axes, may quit early when scores stall (frustration drawn from
+# Beta(2, 5)), and draws their satisfaction threshold from uniform(4, 8).
+#
+# Identical to main.yaml except for PROXY_NOISY_HUMAN_ENABLED.
+# The noisy user replaces the 7.5 satisfaction threshold with its own draw.
+
+name: noise
+output_root: output/noise
+
+data:
+  personas_file: data/personas.json
+  num_personas: 100
+  tasks:
+    - data/about_me_tasks.json
+    - data/blog_tasks.json
+    - data/product_review_tasks.json
+
+models:
+  - name: allenai/Olmo-3-7B-Instruct
+  - name: allenai/Olmo-3.1-32B-Instruct
+  - name: Qwen/Qwen3.5-35B-A3B
+  - name: google/gemma-4-31B-it
+
+agents:
+  - ZeroShotAgent
+  - InstructionFollowingAgent
+  - ContextCompactingAgent
+  - RAGPersonalizationAgent
+  - AdaptiveLLMAgent
+  - SummarizedFeedbackAgent
+  - ChainOfThoughtAdaptiveAgent
+  - InferredPersonaAgent
+  - FewShotExemplarAgent
+  - BestOfNAgent
+
+seeds: [7777]
+num_tasks: 3
+num_eval_tasks: 3
+max_turns: 5
+
+simulated_user:
+  # An OpenAI-compatible server for the simulator, e.g. `vllm serve Qwen/Qwen3.5-122B-A10B
+  # --port 8001`. The run's agent uses the GPUs in run_args, so serve the simulator on other
+  # GPUs or another machine and set base_url to it. See README.md.
+  backend: openai
+  model: Qwen/Qwen3.5-122B-A10B
+  base_url: http://localhost:8001/v1
+
+run_args:
+  agent-backend: vllm
+  tensor-parallel-size: 8
+  gpu-memory-utilization: 0.9
+  dtype: auto
+  verbose: true
+
+env:
+  PROXY_NOISY_HUMAN_ENABLED: 1

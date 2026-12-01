@@ -1,0 +1,35 @@
+#
+# For licensing see accompanying LICENSE file.
+# Copyright (C) 2026 Apple Inc. All Rights Reserved.
+#
+
+# Keep the build context (and image) small and reproducible.
+.git
+.gitignore
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Local virtualenvs / tooling
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+
+# Secrets and local-only config (never bake into images)
+.env
+*.pem
+
+# Run outputs and unzipped data
+output/
+data/
+
+# Notebooks / scratch
+*.ipynb_checkpoints/

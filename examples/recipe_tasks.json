@@ -1,0 +1,56 @@
+{
+  "Write a recipe for a dish you cook for other people.": {
+    "Abiel Tjoa": {
+      "request": "hey can u write up my fish stew recipe, the one i make for the drum circle potluck? like, it's kinda my thing now and people keep asking for it lol",
+      "notes": [
+        "i use whatever the lake gives me that week, so, like, mention swapping the fish",
+        "it's gotta feed like twelve people, ya know",
+        "i usually forget the bay leaves halfway thru, maybe add a reminder or somethin"
+      ]
+    },
+    "Hui Tang": {
+      "request": "recipe please. community dinner noodles. big batch. my version.",
+      "notes": [
+        "hand-pulled. not store bought.",
+        "herbs from balcony. scallion, cilantro.",
+        "serves twenty. thank you."
+      ]
+    }
+  },
+  "Write a recipe for a quick weeknight meal.": {
+    "Abiel Tjoa": {
+      "request": "need a recipe for my go-to after a long shift dinner, like twenty minutes tops cuz i'm wiped",
+      "notes": [
+        "eggs, rice, whatever greens are left, that's basically it",
+        "one pan cuz i hate doing dishes after work, honestly",
+        "keep it chill, it's not fancy or nothin"
+      ]
+    },
+    "Hui Tang": {
+      "request": "quick dinner recipe. after work. fifteen minutes. please.",
+      "notes": [
+        "one pan.",
+        "tofu. garlic. greens.",
+        "simple steps. numbered."
+      ]
+    }
+  },
+  "Write a recipe for a dish from your family.": {
+    "Abiel Tjoa": {
+      "request": "can u help me write down my grandma's fry bread recipe before i forget how she did it? i kinda only know it by feel tbh",
+      "notes": [
+        "she never measured nothin, so use like rough amounts",
+        "the dough's gotta rest, she was real strict about that",
+        "maybe a little note about making it with her as a kid, ya know"
+      ]
+    },
+    "Hui Tang": {
+      "request": "family dumplings. write the recipe. mother's way. thank you.",
+      "notes": [
+        "pork and chive filling.",
+        "fold technique matters.",
+        "short story at top. one line."
+      ]
+    }
+  }
+}
